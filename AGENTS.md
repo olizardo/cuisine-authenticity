@@ -1,6 +1,10 @@
 # Global & Project Agent Guidelines
 
-**Project:** Cuisine Authenticity and Taste (`cuisine-authenticity`)
+**Project:** Cuisine Authenticity, Consensus, and Taste (`cuisine-authenticity`)
+
+*Location-scale (consensus/contestation) modeling, formerly kept in a separate companion repo, is merged into this project as of 2026-11-28.*
+
+---
 
 ---
 
@@ -9,9 +13,7 @@
 ### Analytical Framework
 * **Dependent Variable:** 7-point ordinal Likert scale evaluating whether the ideal preparation of a given cuisine is grounded in domestic tradition ($1 = \text{"traditional recipe prepared by an elder at home"}$) versus elite professional craftsmanship ($7 = \text{"developed recipe prepared by a professional chef at a high-end restaurant"}$), with $4$ as the neutral midpoint.
 * **Data Structure:** Stacked longitudinal panel of $N = 18,180$ ratings across $1,212$ unique respondents evaluating 15 distinct national and regional cuisines.
-* **Model Class:** Bayesian Adjacent Category Ordinal Regression (`family = acat("logit")`) with crossed random intercepts and random slopes for respondents and cuisines (`(1 | respondent_id) + (1 + ... | cuisine)`), estimated using `brms` with the `cmdstanr` backend.
-
-*(Note: All variance, location-scale, and cultural consensus modeling has been separated into the companion project: `/home/omarlizardo/projects/cuisine-authenticity-consensus`)*.
+* **Model Class:** Bayesian Adjacent Category Ordinal Regression (`family = acat("logit")`) with crossed random intercepts and random slopes for respondents and cuisines (`(1 | respondent_id) + (1 + ... | cuisine)`), estimated using `brms` with the `cmdstanr` backend. Distributional location-scale variants add a discrimination submodel (`bf(rating_ord ~ ..., disc ~ ...)`).
 
 ---
 
@@ -206,3 +208,29 @@ $$\text{Spans Zero / Uncertain: } 0.05 < P(\theta > 0 \mid \text{Data}) < 0.95 \
     - **Figures 8–12** (*Cuisine Random Slopes: Ideology, Cultural Capital, Dining Practices, Dispositions, Cosmopolitan Capital*): Placed inline under their respective domain slope subsections.
     - **Figure Presentation Standard:** High-resolution centered plot drawing (6.5 in width), followed below by its bold APA caption (`Figure X. ...`), followed below by its italicized APA note (`Note: ...`).
   - **Workspace Hygiene:** Automated `on.exit()` in `scripts/sync_manuscript.R` and `cleanup_scratch_files()` in `scripts/sync_manuscript.py` to purge transient intermediate files (`draft_*.docx`, `draft_*.txt`, `*.tmp`).
+## 0. Working Manuscript
+
+* **Google Doc (authoritative working draft):** "Authenticity vs. Conventional Highbrow Restaurant Preferences", id `1qU0OoUbKx_jQ6t1BvkSJ2F2mdbqmJbhqfyRs3SNdrNY` (https://docs.google.com/document/d/1qU0OoUbKx_jQ6t1BvkSJ2F2mdbqmJbhqfyRs3SNdrNY/edit).
+* Local dated snapshot: `docs/manuscript/manuscript-2026-11-28.docx` (snapshot only, gitignored; never edit and re-upload it, always `drive_download` fresh before Drive edits, per the `gdrive-doc-authoring` skill).
+* Draft state as of 2026-11-28: ~5,900 words, Introduction / Background (3 sections + polarization typology table) / Hypotheses (H1-H8) / Data and Methods / Results (Tables 1-2, Figures 1-12) / Discussion, with inline planning notes and placeholder citations still to be written.
+
+---
+
+## 8. Location-Scale (Consensus/Contestation) Models
+
+Distributional ACAT models with a discrimination submodel, estimated by `scripts/hier_4_var.R` and `scripts/hier_5_var_rs.R`:
+
+1. **Baseline Strict (Location Only)** (`cache/hier_1_baseline.rds`): $\text{WAIC} = 55{,}310.59$ (reference).
+2. **Variance Strict** (`cache/hier_4_var.rds`): adds `disc` submodel, $\text{WAIC} = 53{,}653.40$.
+3. **Variance + Random Slopes** (`cache/hier_5_var_rs.rds`): random slopes on both submodels, $\text{WAIC} = 53{,}432.63$ (best of the three).
+
+Findings on the discrimination submodel (higher = more consensus):
+
+* **2D consensus vs. orientation space**: Elder Consensus - Ethiopian $+0.54$, Pakistani $+0.50$, Lebanese $+0.47$, Nigerian $+0.47$; Elder Contested - Native American $-0.49$, Mexican $-0.47$, Italian $-1.10$; Chef Contested - French $-0.98$, Japanese $-0.58$, Swedish $-0.22$.
+* **Demographic predictors**: Social Conservatism ($-0.30$) and Education ($-0.09$) credibly decrease consensus; Economic Conservatism ($+0.16$) credibly increases it.
+
+These three models are a separate, smaller estimation stream from the M1-M18 taxonomy in Section 2 and are not part of the manuscript's Table 2.
+
+## 9. Quarto Report
+
+`analysis.qmd` renders the location-scale analysis via `quarto render analysis.qmd`.

@@ -1,9 +1,9 @@
-# Cuisine Authenticity, Cultural Distinction, and Ideological Polarization
+# Cuisine Authenticity, Consensus, and Ideological Polarization
 
-This repository analyzes how cultural capital, political ideology, Bourdieu taste dispositions, dining practices, and cosmopolitan social networks shape evaluations of cuisine authenticity across 15 national and regional cuisines.
+This repository analyzes how political ideology, cultural capital, Bourdieu taste dispositions, dining practices, and cosmopolitan social networks shape evaluations of cuisine authenticity across 15 national and regional cuisines, and how much public consensus or contestation each cuisine elicits.
 
 ## Statistical Framework
-- **Model Class**: Bayesian Multilevel Adjacent Category Ordinal Regression (`family = acat("logit")`, estimated via `brms` and `cmdstanr`).
+- **Model Class**: Bayesian Multilevel Adjacent Category Ordinal Regression (`family = acat("logit")`, estimated via `brms` and `cmdstanr`), including distributional location-scale (`disc`) specifications.
 - **Data Structure**: Stacked panel of $N = 18,180$ ratings from $1,212$ respondents across 15 cuisines.
 
 ## Key Models
@@ -15,12 +15,13 @@ This repository analyzes how cultural capital, political ideology, Bourdieu tast
    - `EXT-Practices`: Fine dining, fast food, and highbrow arts participation.
    - `EXT-Dispositions`: Bourdieu food taste dispositions (authentic/exotic, familiar, light, rich).
    - `EXT-Cosmopolitan`: Global citizen identity and inter-ethnic friendship network diversity.
-
-*(Note: All variance, location-scale, and cultural consensus modeling has been separated into the dedicated companion project at `/home/omarlizardo/projects/cuisine-authenticity-consensus`)*.
+6. **Meta Models (M17--M18)**: Omnibus specifications estimating all fourteen substantive mechanisms jointly.
+7. **Variance / Location-Scale Models**: `scripts/hier_4_var.R` and `scripts/hier_5_var_rs.R` estimate demographic effects on consensus (the discrimination submodel).
 
 ## Structure
 - `data/`: Datasets, recoding scripts, and metadata.
 - `scripts/`: Model fitting and publication-grade visualization scripts.
 - `cache/`: Serialized Bayesian posterior model fits (`.rds`).
 - `Plots/`: High-resolution figures exported at 300 DPI.
+- `docs/manuscript/`: Dated local snapshots of the Google Doc working draft (not committed).
 - `analysis.qmd`: Complete Quarto analytical report.

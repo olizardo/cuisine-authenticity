@@ -25,3 +25,6 @@ renv/cellar/
 cache/*.rds
 !cache/cuisine_waic_comparison.rds
 !cache/full_model_fit_comparison.rds
+
+# Manuscript snapshots (authoritative draft lives in Google Drive)
+docs/manuscript/
