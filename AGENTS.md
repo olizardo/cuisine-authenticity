@@ -4,6 +4,14 @@
 
 ---
 
+## 0. Working Manuscript
+
+* **Google Doc (authoritative working draft):** "Authenticity vs. Conventional Highbrow Restaurant Preferences", id `1qU0OoUbKx_jQ6t1BvkSJ2F2mdbqmJbhqfyRs3SNdrNY` (https://docs.google.com/document/d/1qU0OoUbKx_jQ6t1BvkSJ2F2mdbqmJbhqfyRs3SNdrNY/edit).
+* Local dated snapshot: `docs/manuscript/manuscript-2026-11-28.docx` (snapshot only — never edit and re-upload it; always `drive_download` fresh before Drive edits, per the `gdrive-doc-authoring` skill).
+* Draft state as of 2026-11-28: ~5,900 words, sections Introduction / Background (3 sections + polarization typology table) / Hypotheses (H1 Cuisine Consecration Hierarchy, political ideology), with inline planning notes and placeholder citations still to be written.
+
+---
+
 ## 1. Project Architecture & Empirical Framework
 
 ### Analytical Focus
