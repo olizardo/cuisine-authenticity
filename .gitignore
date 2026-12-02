@@ -28,3 +28,6 @@ cache/*.rds
 
 # Manuscript snapshots (authoritative draft lives in Google Drive)
 docs/manuscript/
+
+# Reproducible analysis logs (never commit)
+logs/

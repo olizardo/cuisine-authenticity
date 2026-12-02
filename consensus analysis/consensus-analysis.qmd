@@ -42,7 +42,7 @@ Posterior distributions are sampled across 2,000 iterations per chain across 4 c
 
 Model performance was evaluated using the Watanabe-Akaike Information Criterion (WAIC) computed across post-warmup draws. Table 1 and Figure 1 report the resulting fit statistics, standard errors, and differences relative to the location-only baseline model.
 
-![](Plots/model_fit_comparison.png){fig-align="center" width="100%"}
+![](../Plots/location_scale_waic_comparison.png){fig-align="center" width="100%"}
 
 | Rank | Model Description | WAIC | SE | $\Delta$ WAIC |
 |:---|:---|:---:|:---:|:---:|
@@ -56,9 +56,9 @@ The comparison indicates that incorporating a distributional variance component 
 
 Figure 2 displays the baseline cuisine location intercepts, while Figure 3 maps culinary traditions into a two-dimensional joint space of baseline authenticity orientation ($u_0$) on the horizontal axis versus public consensus ($u_{0,\text{disc}}$) on the vertical axis.
 
-![](Plots/cuisine_random_effects.png){fig-align="center" width="100%"}
+![](../Plots/location_scale_cuisine_forest.png){fig-align="center" width="100%"}
 
-![](Plots/cuisine_2d_consensus.png){fig-align="center" width="100%"}
+![](../Plots/cuisine_2d_consensus.png){fig-align="center" width="100%"}
 
 The resulting joint distribution identifies distinct culinary regimes across the two-dimensional space:
 
@@ -70,7 +70,7 @@ The resulting joint distribution identifies distinct culinary regimes across the
 
 Figure 4 presents posterior parameter distributions for demographic and ideological effects on the global discrimination parameter ($\gamma$), annotated with posterior medians, 95% credible intervals, and directional probability mass estimates.
 
-![](Plots/demographic_variance_effects_forest.png){fig-align="center" width="100%"}
+![](../Plots/demographic_variance_effects_forest.png){fig-align="center" width="100%"}
 
 The parameter estimates demonstrate that political ideology and cultural capital exert strong, divergent influences on evaluation consensus:
 
@@ -87,7 +87,7 @@ Using the full distributional random slopes specification (Model 5), we evaluate
 
 Figure 5 presents cuisine-specific net slopes on the discrimination parameter for social and economic conservatism.
 
-![](Plots/rs_variance_ideology.png){fig-align="center" width="100%"}
+![](../Plots/rs_variance_ideology.png){fig-align="center" width="100%"}
 
 Social conservatism credibly decreases consensus across all fifteen culinary traditions, with 100% of the posterior probability mass residing below zero for every single cuisine. The strongest dispersion effects occur in evaluations of Native American ($\text{median} = -0.50$, $95\%\text{ CrI } [-0.65, -0.34]$), Peruvian ($\text{median} = -0.33$), Nigerian ($\text{median} = -0.33$), and Italian cuisines ($\text{median} = -0.33$). 
 
@@ -97,7 +97,7 @@ In contrast, economic conservatism uniformly and credibly increases consensus ac
 
 Figure 6 presents cuisine-specific net slopes on the discrimination parameter for educational attainment, parental education, and childhood arts exposure.
 
-![](Plots/rs_variance_cultural.png){fig-align="center" width="100%"}
+![](../Plots/rs_variance_cultural.png){fig-align="center" width="100%"}
 
 The cultural capital dimensions reveal distinct tradition-specific structuring of public consensus:
 

@@ -24,4 +24,4 @@ This repository analyzes how political ideology, cultural capital, Bourdieu tast
 - `cache/`: Serialized Bayesian posterior model fits (`.rds`).
 - `Plots/`: High-resolution figures exported at 300 DPI.
 - `docs/manuscript/`: Dated local snapshots of the Google Doc working draft (not committed).
-- `analysis.qmd`: Complete Quarto analytical report.
+- `consensus analysis/consensus-analysis.qmd`: Archived Quarto report for the location-scale (consensus/contestation) models.
