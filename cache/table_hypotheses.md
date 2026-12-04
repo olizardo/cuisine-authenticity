@@ -8,4 +8,4 @@
 | **H6** | **Economic Capital Decoupling** | Economic capital is decoupled from culinary authenticity evaluations, indicating these schemas reflect aesthetic socialization rather than monetary resources. |
 | **H7** | **Gastronomic & Arts Participation** | Participation in formal gastronomic spaces and highbrow arts reinforces the professional chef schema, whereas lowbrow dining has no effect. |
 | **H8** | **Aesthetic Validation** | Prioritizing exotic and authentic traditional foods predicts endorsement of the domestic elder anchor, while general comfort/texture preferences have minimal effect. |
-
+| **H9** | **Countervailing Conservatism** | Where the baseline hierarchy locates a cuisine at the domestic elder pole, social conservatism pulls evaluations toward professional chef mastery, making the ideological gradient steepest in the subaltern tier. |

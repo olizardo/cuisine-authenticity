@@ -1,21 +1,20 @@
 | Model | Specification / Architecture | WAIC | ΔWAIC |
 |:---:|:---|:---:|:---:|
-| **M1** | **Base Strict RI:** `(1|ID) + (1|Cuisine)` | 55,310.6 | **Ref** |
-| **M2** | **Base Relaxed CS:** `(1|ID) + (1|Cuisine)` | 55,177.5 | **-133.1** |
-| **M3** | **Base Strict RS:** `(1|ID) + (1+Base|Cuisine)` | 55,171.4 | **-139.2** |
-| **M4** | **Base Relaxed RS:** `(1|ID) + (1+Base|Cuisine)` | 54,961.0 | **-348.6** |
-| **M5** | **Practices Strict RI:** `(1|ID) + (1|Cuisine)` | 55,312.3 | **+1.7** |
-| **M6** | **Practices Relaxed CS:** `(1|ID) + (1|Cuisine)` | 54,818.5 | **-492.1** |
-| **M7** | **Practices Strict RS:** `(1|ID) + (1+Pract|Cuisine)` | 55,176.8 | **-133.8** |
-| **M8** | **Practices Relaxed RS:** `(1|ID) + (1+Pract|Cuisine)` | 54,447.3 | **-863.3** |
-| **M9** | **Dispositions Strict RI:** `(1|ID) + (1|Cuisine)` | 55,311.4 | **+0.8** |
-| **M10** | **Dispositions Relaxed CS:** `(1|ID) + (1|Cuisine)` | 54,586.2 | **-724.4** |
-| **M11** | **Dispositions Strict RS:** `(1|ID) + (1+Disp|Cuisine)` | 55,248.6 | **-62.0** |
-| **M12** | **Dispositions Relaxed RS:** `(1|ID) + (1+Disp|Cuisine)` | 54,348.3 | **-962.3** |
-| **M13** | **Cosmopolitan Strict RI:** `(1|ID) + (1|Cuisine)` | 55,309.8 | **-0.8** |
-| **M14** | **Cosmopolitan Relaxed CS:** `(1|ID) + (1|Cuisine)` | 55,069.7 | **-240.9** |
-| **M15** | **Cosmopolitan Strict RS:** `(1|ID) + (1+Cosmo|Cuisine)` | 55,296.9 | **-13.7** |
-| **M16** | **Cosmopolitan Relaxed RS:** `(1|ID) + (1+Cosmo|Cuisine)` | 54,805.0 | **-505.6** |
-| **M17** | **Omnibus Meta Relaxed RI:** `(1|ID) + (1|Cuisine)` | 54,311.4 | **-999.2** |
-| **M18** | **Omnibus Meta Relaxed RS:** `(1|ID) + (1+All|Cuisine)` | **53,934.6** | **-1,376.0** |
-
+| **M18** | **(1+Base|ID) + (1+META|Cuisine)** | 53934.6 | **Ref** |
+| **M17** | **(1|ID) + (1|Cuisine)** | 54311.4 | **376.8** |
+| **M12** | **(1+Base|ID) + (1+DISPOSITIONS|Cuisine)** | 54348.3 | **413.7** |
+| **M8** | **(1+Base|ID) + (1+PRACTICES|Cuisine)** | 54447.3 | **512.7** |
+| **M10** | **(1|ID) + (1|Cuisine)** | 54586.2 | **651.6** |
+| **M16** | **(1+Base|ID) + (1+COSMOPOLITAN|Cuisine)** | 54805.0 | **870.4** |
+| **M6** | **(1|ID) + (1|Cuisine)** | 54818.5 | **883.9** |
+| **M4** | **(1+Base|ID) + (1+BASE|Cuisine)** | 54962.0 | **1027.4** |
+| **M14** | **(1|ID) + (1|Cuisine)** | 55069.7 | **1135.1** |
+| **M3** | **(1+Base|ID) + (1+BASE|Cuisine)** | 55171.4 | **1236.8** |
+| **M7** | **(1+Base|ID) + (1+PRACTICES|Cuisine)** | 55176.8 | **1242.2** |
+| **M2** | **(1|ID) + (1|Cuisine)** | 55177.5 | **1242.9** |
+| **M11** | **(1+Base|ID) + (1+DISPOSITIONS|Cuisine)** | 55248.6 | **1314.0** |
+| **M15** | **(1+Base|ID) + (1+COSMOPOLITAN|Cuisine)** | 55296.9 | **1362.3** |
+| **M13** | **(1|ID) + (1|Cuisine)** | 55309.8 | **1375.2** |
+| **M1** | **(1|ID) + (1|Cuisine)** | 55310.6 | **1376.0** |
+| **M9** | **(1|ID) + (1|Cuisine)** | 55311.4 | **1376.8** |
+| **M5** | **(1|ID) + (1|Cuisine)** | 55312.3 | **1377.7** |
