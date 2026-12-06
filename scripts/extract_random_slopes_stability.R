@@ -8,7 +8,7 @@
 #'   - Figure 10: Plots/rs_cuisine_slopes_cultural.png (Education, Parental Education, Childhood Arts)
 #'   - Figure 11: Plots/rs_cuisine_slopes_practices.png (Highbrow Arts, Fine Dining, Fast Food)
 #'   - Figure 12: Plots/rs_cuisine_slopes_dispositions.png (Exotic/Authentic, Familiar/Comfort)
-#'   - Figure 13: Plots/rs_cuisine_slopes_cosmopolitan.png (Global Citizen, Friendship Network Diversity)
+#'   - Figure 13: Plots/rs_cuisine_slopes_cosmopolitan.png (Global Identity Influence, Friendship Network Diversity)
 #'   - cache/random_slopes_stability_summary.csv & .rds
 
 suppressPackageStartupMessages({
@@ -268,7 +268,7 @@ plot_consensus_cuisine_slopes <- function(slopes_df, vars, var_labels, title, su
       inherit.aes = FALSE
     ) +
     scale_fill_manual(values = color_credibility, name = "Consensus Credibility (≥ 95% Posterior Mass)") +
-    scale_color_manual(values = color_credibility, name = "Consensus Credibility (≥ 95% Posterior Mass)") +
+    scale_color_manual(values = color_credibility, name = "Consensus Credibility (≥ 95% Posterior Mass)", guide = "none") +
     facet_grid(cuisine_group ~ predictor_label, scales = "free", space = "free_y") +
     labs(
       title = title,
@@ -285,7 +285,7 @@ plot_consensus_cuisine_slopes <- function(slopes_df, vars, var_labels, title, su
       panel.spacing = unit(0.9, "lines"),
       legend.position = "bottom"
     ) +
-    guides(fill = guide_legend(nrow = 1), color = guide_legend(nrow = 1))
+    guides(fill = guide_legend(title.position = "top"))
   
   if (!is.null(filename)) {
     out_path <- file.path(plot_dir, filename)
@@ -389,7 +389,7 @@ res_cosmo <- plot_consensus_cuisine_slopes(
   all_slopes_df,
   vars = c("cosmo_global_c", "network_diversity_c"),
   var_labels = c(
-    "cosmo_global_c"      = "Global Citizen Identity",
+    "cosmo_global_c"      = "Global Identity Influence",
     "network_diversity_c" = "Friendship Network Diversity"
   ),
   title = "Cuisine-Specific Cosmopolitan Capital & Networks Effects: Cross-Model Consensus",

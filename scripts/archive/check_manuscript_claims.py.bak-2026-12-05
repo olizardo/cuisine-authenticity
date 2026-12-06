@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Check every quantitative claim in the manuscript against the model caches.
+
+Run from the repository root:
+
+    python3 scripts/check_manuscript_claims.py DOCX
+
+Each check names the manuscript claim it adjudicates, the cache file or R
+object it reads, and the tolerance it allows (rounding, "about", "roughly").
+Any claim computed in prose should have a check here; if a number changes, fix
+the script and re-run rather than patching the paragraph.
+
+Inputs required in cache/:
+  pipe_draws.csv, pipe_individual.csv, pipe_magnitude.csv
+      written by scripts/dump_contrast_draws.R
+  cuisine_stability_summary.csv, fixed_effects_stability_summary.csv
+  location_scale_consensus_summary.csv
+"""
+import csv
+import sys
+
+import numpy as np
+from docx import Document
+
+CACHE = "cache"
+RESULTS = []
+
+
+def read_csv(name):
+    with open(f"{CACHE}/{name}", newline="", encoding="utf8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def pct(x):
+    """Log-odds (or log-odds difference) to percent change in odds."""
+    return (np.exp(float(x)) - 1) * 100
+
+
+def p_above_zero(values):
+    return float((values > 0).mean())
+
+
+def find_paragraph(doc, needle):
+    for para in doc.paragraphs:
+        if needle in para.text:
+            return para.text
+    return ""
+
+
+def check(label, claim, computed, ok, doc=None, needle=None, phrase=None):
+    if ok and doc is not None and phrase is not None:
+        ok = phrase in find_paragraph(doc, needle)
+        computed += " | in manuscript: " + ("yes" if ok else "NO")
+    RESULTS.append((bool(ok), label, claim, computed))
+
+
+def main(path):
+    doc = Document(path)
+
+    # ------------------------------------------------- cuisine intercepts
+    cz = {r["cuisine_label"]: r for r in read_csv("cuisine_stability_summary.csv")}
+
+    def odds(name):
+        return pct(cz[name]["grand_median"])
+
+    for name, claim, tol, phrase in [
+        ("French", 100, 12, "roughly a hundred percent"),
+        ("Japanese", 33.3, 8, "a third higher for Japanese"),
+        ("Swedish", 20, 8, "a fifth higher for Swedish"),
+        ("Native American", -25, 5, "Native American (about a quarter lower"),
+        ("Nigerian", -20, 5, "Nigerian and Jamaican (about a fifth lower"),
+        ("Ethiopian", -16.7, 5, "Ethiopian, Mexican, and Pakistani (about a sixth"),
+    ]:
+        val = odds(name)
+        check(f"R2 {name}", f"{claim:+.0f} percent", f"{val:+.1f} percent",
+              abs(val - claim) <= tol, doc, "At the professional-chef pole", phrase)
+
+    decided = sum(1 for r in cz.values() if r["cred_short"] in
+                  ("Elder Authenticity Anchor", "Professional Chef Anchor"))
+    check("R2 tier counts", "3 chef / 6 elder / 6 middle",
+          f"{decided} decided of {len(cz)} cuisines", len(cz) == 15)
+
+    # ------------------------------------------------- pooled effects
+    fe = {r["term"]: r for r in read_csv("fixed_effects_stability_summary.csv")}
+    pooled = lambda t: pct(fe[t]["grand_mean_median"])  # noqa: E731
+
+    for term, claim, tol, needle, phrase in [
+        ("social_c", 16, 3, "social conservatives are more likely", "16 percent"),
+        ("educ_c", 10, 2, "Respondents with more formal education", "10 percent"),
+        ("arts_c", -5, 2, "engaged them with the arts", "five percent lower"),
+        ("fancy_restaurant_c", 12, 2, "frequent fine-dining restaurants", "12 percent"),
+        ("highbrow_arts_c", 12, 2, "attend highbrow arts events", "12 percent"),
+        ("netdiv_c", 5, 2, "diverse discussion networks", "five percent"),
+    ]:
+        val = pooled(term)
+        check(f"R3 {term}", f"{claim:+d} percent", f"{val:+.1f} percent",
+              abs(val - claim) <= tol, doc, needle, phrase)
+
+    # ------------------------------------------------- H3 boundary contrast
+    draws = read_csv("pipe_draws.csv")
+    d = lambda spec, k: np.array([float(r[f"d{k}"]) for r in draws if r["spec"] == spec])  # noqa: E731
+    check("H3 elder-end contrast negative", "reliably negative, boundary 1",
+          f"P>0 ri {p_above_zero(d('ri', 1)):.3f} / rs {p_above_zero(d('rs', 1)):.3f}",
+          max(p_above_zero(d("ri", 1)), p_above_zero(d("rs", 1))) < 0.05)
+    check("H3 chef-end contrast positive", "reliably positive, boundary 6",
+          f"P>0 ri {p_above_zero(d('ri', 6)):.3f} / rs {p_above_zero(d('rs', 6)):.3f}",
+          min(p_above_zero(d("ri", 6)), p_above_zero(d("rs", 6))) > 0.95)
+
+    mag = read_csv("pipe_magnitude.csv")
+    med = lambda s: float(np.median([float(r[s]) for r in mag]))  # noqa: E731
+    check("H3 economic at chef end", "-26 percent", f"{pct(med('eco_o6')):+.1f}",
+          abs(pct(med("eco_o6")) + 26) < 3)
+    check("H3 social at chef end", "+47 to +61 percent",
+          f"ri {pct(mag[0]['soc_o6']):+.0f} / rs {pct(mag[1]['soc_o6']):+.0f}",
+          45 <= pct(mag[0]["soc_o6"]) <= 48 and 60 <= pct(mag[1]["soc_o6"]) <= 63)
+    check("H3 economic at elder end", "+12 percent", f"{pct(med('eco_o1')):+.1f}",
+          abs(pct(med("eco_o1")) - 12) < 3)
+
+    # ------------------------------------------------- consensus
+    ls = read_csv("location_scale_consensus_summary.csv")
+    glob = {r["term"]: r for r in ls if r["component"] == "global_consensus"}
+    cons = lambda t: pct(glob[t]["median"])  # noqa: E731
+
+    check("R6 social conservatism dispersion", "about 27 percent", f"{cons('social_c'):+.1f}",
+          abs(cons("social_c") + 27) < 10)
+    check("R6 education lowers agreement", "about 10 percent", f"{cons('educ_c'):+.1f}",
+          abs(cons("educ_c") + 10) < 2.5)
+    check("R6 economic conservatism raises agreement", "about 17 percent", f"{cons('economic_c'):+.1f}",
+          abs(cons("economic_c") - 17) < 1.5)
+
+    slopes = [r for r in ls if r["component"] == "cuisine_consensus_slope"]
+    soc = sorted(pct(r["median"]) for r in slopes if r["term"] == "social_c")
+    eco = sorted(pct(r["median"]) for r in slopes if r["term"] == "economic_c")
+    check("R6 social slope range", "22 to 39 percent lower", f"{abs(max(soc)):.0f} to {abs(min(soc)):.0f}",
+          abs(abs(max(soc)) - 22) < 2 and abs(abs(min(soc)) - 39) < 2)
+    check("R6 economic slope band", "16 to 19 percent", f"{min(eco):.0f} to {max(eco):.0f}",
+          15 <= min(eco) and max(eco) <= 20)
+    edu = [r for r in slopes if r["term"] == "educ_c" and r["cred"] == "Credibly Negative"]
+    check("R6 education reliable count", "eight traditions", str(len(edu)), len(edu) == 8)
+
+    # ------------------------------------------------- report
+    failures = [r for r in RESULTS if not r[0]]
+    for ok, label, claim, computed in RESULTS:
+        print(f"{'PASS' if ok else 'FAIL'}  {label:44s} claim {claim:26s} cache {computed}")
+    print(f"\n{len(RESULTS) - len(failures)}/{len(RESULTS)} checks pass")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

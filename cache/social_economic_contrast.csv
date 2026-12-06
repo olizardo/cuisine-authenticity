@@ -1,0 +1,15 @@
+model_label,boundary,median,mean,q025,q975,p_gt_0,p_lt_0,n_draws,model_file,threshold,contrast
+Omnibus relaxed (random intercepts),1,-0.22609094999999998,-0.227694444089875,-0.479567375,0.015091750000000069,0.03275,0.96725,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random intercepts),2,-0.05637003,-0.05692341826236,-0.31239835000000005,0.19887671750000008,0.31975,0.68025,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random intercepts),3,0.0775619,0.0770489044017575,-0.16911147,0.324208475,0.7315,0.2685,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random intercepts),4,-0.06382325,-0.065545073716875,-0.325370405,0.18611394250000002,0.316,0.684,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random intercepts),5,0.415728,0.4150971506581,0.11653695000000001,0.7139281,0.99825,0.00175,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random intercepts),6,0.7647379999999999,0.76509549866,0.44436525,1.0955777750000002,1,0,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),1,-0.271829,-0.272959413664675,-0.532507075,-0.019913231749999972,0.01725,0.98275,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),2,-0.0870251,-0.087263744733545,-0.352349775,0.18041316500000001,0.261,0.739,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),3,0.062171419549999996,0.0621452607187,-0.19492533,0.31574195000000005,0.68275,0.31725,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),4,-0.06275420000000001,-0.062054158035605,-0.333172125,0.20525668075000006,0.32325,0.67675,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),5,0.44454950000000004,0.4446984128281,0.1448039525,0.7471798500000001,0.9975,0.0025,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),6,0.8145585,0.8166957628575,0.48890630000000007,1.139193475,1,0,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Strict proportional odds,NA,0.15897885565000003,0.15699763640390127,-0.023180001275,0.3317468952,0.95625,0.04375,4000,hier_base_strict_ri.rds,strict,social_economic_contrast
+Strict proportional odds (slopes),NA,0.16504258859999998,0.16488748308265055,-0.026880450674999994,0.3577631440000001,0.958,0.042,4000,hier_base_strict_rs.rds,strict,social_economic_contrast

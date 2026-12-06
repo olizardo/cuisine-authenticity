@@ -102,7 +102,7 @@ hypotheses <- tibble(
     "Ideological sorting across culinary schemas is driven primarily by social conservatism rather than economic conservatism.",
     "Adult institutionalized and embodied capital increases orientation toward professional chef mastery, while primary childhood socialization anchors taste in domestic moral authenticity.",
     "Cosmopolitan capital fosters appreciation for professional gastronomic mastery over domestic moral authenticity across diverse cuisines.",
-    "Economic capital is decoupled from culinary authenticity evaluations, indicating these schemas reflect aesthetic socialization rather than monetary resources.",
+    "Income and parental education are decoupled from culinary authenticity evaluations, indicating these schemas reflect aesthetic socialization rather than monetary or educational inheritance.",
     "Participation in formal gastronomic spaces and highbrow arts reinforces the professional chef schema, whereas lowbrow dining has no effect.",
     "Prioritizing exotic and authentic traditional foods predicts endorsement of the domestic elder anchor, while general comfort/texture preferences have minimal effect.",
     "Where the baseline hierarchy locates a cuisine at the domestic elder pole, social conservatism pulls evaluations toward professional chef mastery, making the ideological gradient steepest in the subaltern tier."
@@ -144,26 +144,13 @@ predictor_labels <- c(
 # precision of the cached summary and the original hand-maintained table).
 fmt_signed <- function(x) sprintf("%+.3f", x)
 
-# Panel A: baseline consensus by cuisine (Model 5 disc random intercepts).
-panel_a <- consensus |>
-  filter(component == "baseline_consensus") |>
-  arrange(median) |>
-  mutate(
-    Cuisine = cuisine,
-    Median = fmt_signed(median),
-    CrI = sprintf("[%s, %s]", fmt_signed(q025), fmt_signed(q975)),
-    Credibility = cred
-  )
+# Panel A (baseline agreement by cuisine) was removed 2026-12-05: every value it carried
+# is drawn in Figure 7, whose half-eye slabs, intervals, medians and credibility shading are
+# the same quantity. The section's per-cuisine numbers live in the R6 prose and the figure.
+# Panel B is therefore the first panel, and the note no longer speaks of Panel A.
 
-panel_a_md <- paste0(
-  "| Cuisine | Median | 95% CrI | Credibility |\n",
-  "|:---|:---:|:---:|:---|\n",
-  pmap_chr(panel_a, function(Cuisine, Median, CrI, Credibility, ...) {
-    sprintf("| %s | %s | %s | %s |", Cuisine, Median, CrI, Credibility)
-  }) |>
-    paste(collapse = "\n")
-)
-
+# REMOVED at build time: Panel B carries each predictor's credibility so the block can
+# stand on its own inside one table (the panel-label line only has a description).
 # Panel B: global predictors of consensus (Model 4 disc fixed effects).
 # Odds change is the percentage change in odds implied by the log-scale median.
 panel_b <- consensus |>
@@ -173,14 +160,20 @@ panel_b <- consensus |>
     Predictor = predictor_labels[term],
     Median = fmt_signed(median),
     CrI = sprintf("[%s, %s]", fmt_signed(q025), fmt_signed(q975)),
-    Odds_Change = sprintf("%+.1f%%", 100 * (exp(median) - 1))
+    # NOT an odds change: the disc submodel is a precision model, so exp(median) - 1 is the
+    # proportional change in a standard deviation (-27 percent = the spread is 0.73 times as
+    # wide), not the change in the odds of anything. The header names the quantity, and the
+    # multiplier column beside it lets the direction be read without the reciprocal.
+    Change = sprintf("%+.1f%%", 100 * (exp(median) - 1)),
+    Factor = sprintf("%.2f", exp(median)),
+    Credibility = cred
   )
 
 panel_b_md <- paste0(
-  "| Predictor | Median | 95% CrI | Odds change |\n",
-  "|:---|:---:|:---:|:---:|\n",
-  pmap_chr(panel_b, function(Predictor, Median, CrI, Odds_Change, ...) {
-    sprintf("| %s | %s | %s | %s |", Predictor, Median, CrI, Odds_Change)
+  "| Predictor | Median | 95% CrI | Spread | Multiplier |\n",
+  "|:---|:---:|:---:|:---:|:---:|:---|\n",
+  pmap_chr(panel_b, function(Predictor, Median, CrI, Change, Factor, Credibility, ...) {
+    sprintf("| %s | %s | %s | %s | %s | %s |", Predictor, Median, CrI, Change, Factor, Credibility)
   }) |>
     paste(collapse = "\n")
 )
@@ -195,52 +188,71 @@ panel_c <- consensus |>
   filter(component == "cuisine_consensus_slope") |>
   mutate(
     signed = cred %in% c("Credibly Positive", "Credibly Negative"),
-    odds_change = 100 * (exp(median) - 1)
+    spread_change = 100 * (exp(median) - 1),
+    slope_sign = sign(median)
   ) |>
   group_by(term) |>
   summarise(
     n_signed = sum(signed),
-    min_pct = min(odds_change),
-    max_pct = max(odds_change),
-    iqr_pct = IQR(odds_change),
+    min_pct = min(spread_change),
+    max_pct = max(spread_change),
+    iqr_pct = IQR(spread_change),
+    # every signed slope has this sign when the predictor is one-directional (carried
+    # explicitly: summarise() would otherwise drop slope_sign, which the label needs)
+    one_direction = length(unique(slope_sign)) == 1,
+    dir_sign = mean(slope_sign),
     .groups = "drop"
   ) |>
   mutate(
     Predictor = predictor_labels[term],
-    Signed = sprintf("%d of 15", n_signed),
+    # A predictor is written "reliably positive/negative" only when every cuisine's net
+    # slope is credibly signed; "N of 15" otherwise. Keeps the column self-describing.
+    Signed = ifelse(n_signed == 15,
+                    # The disc coefficient is positive for GREATER agreement, so its sign is
+                    # the sign of the effect on agreement. Take it from the slopes (15 of 15
+                    # is all signed), NOT from the mean of the range's two extremes, which once
+                    # labelled the economic row (a +16 to +19 percent band) "decreases
+                    # agreement" because the band straddles zero.
+                    ifelse(dir_sign == 1, "15 of 15 (raises agreement)",
+                           "15 of 15 (lowers agreement)"),
+                    sprintf("%d of 15", n_signed)),
     Range = sprintf("%+.0f%% to %+.0f%%", min_pct, max_pct),
     Spread = sprintf("%.0f pt%s", iqr_pct, ifelse(round(iqr_pct) == 1, "", "s"))
   ) |>
   arrange(match(term, c("social_c", "educ_c", "arts_c", "peduc_c", "economic_c")))
 
 panel_c_md <- paste0(
-  "| Predictor | Credibly signed | Median range | Spread (IQR) |\n",
+  "| Predictor | Credibly signed | Median range | Spread (IQR) | \n",
   "|:---|:---:|:---|:---:|\n",
   pmap_chr(panel_c, function(Predictor, Signed, Range, Spread, ...) {
-    sprintf("| %s | %s | %s | %s |", Predictor, Signed, Range, Spread)
+    sprintf("| %s | %s | %s | %s |", Predictor, Signed, Range, Spread, "")
   }) |>
     paste(collapse = "\n")
 )
 
 table3_md <- paste0(
-  "**Table 3. Consensus and Contestation: Baseline Agreement, Global Predictors, and Cuisine-Specific Slopes.**\n\n",
-  "*Panel A. Baseline consensus by cuisine (discrimination random intercepts, Model 5; positive = greater consensus).*\n\n",
-  panel_a_md, "\n\n",
-  "*Panel B. Global predictors of consensus (discrimination fixed effects, Model 4).*\n\n",
+  "**Table 3. Consensus and Contestation: Global Predictors and Cuisine-Specific Slopes.**\n\n",
+  # Each block repeats its header row so the cached table parses into panel tables; the
+  # build (scripts/sync_manuscript.py / rebuild_table3.py) turns each duplicate header into
+  # a bold, spanning panel row with the panel label beside it.
+  "Panel B. Global predictors of agreement (discrimination fixed effects, Model 4).\n\n",
   panel_b_md, "\n\n",
-  "*Panel C. Cuisine-specific consensus slopes (net effect, Model 5).*\n\n",
+  "Panel C. Cuisine-specific agreement slopes (net effect, Model 5).\n\n",
   panel_c_md, "\n\n",
-  "*Note. Consensus is the discrimination parameter of the location-scale model, so positive values ",
-  "indicate greater agreement. Panel C reports the count of the fifteen cuisines whose net slope is ",
-  "credibly signed at 95% posterior mass, the range of posterior median effects, and their ",
-  "interquartile spread; a narrow spread indicates an effect that is uniform across traditions. ",
-  "Credibility here is the posterior probability that an effect has the stated sign; it is a Bayesian ",
-  "quantity equivalent to a significance test, not a sampling p-value.*\n"
+  "*Note. Agreement is the discrimination parameter of the location-scale model, so positive values ",
+  "indicate greater agreement, and a predictor's effect is a change in how widely ratings spread ",
+  "rather than in how high they fall. A percentage in Panels B and C is therefore the proportional ",
+  "change in that spread (Panel B's multiplier is the same quantity, so -26.6 percent and 0.73 ",
+  "mean the same thing), and a change is more negative the more widely it leaves the ratings spread over. ",
+  "The cuisine-level agreement estimates are shown in the figure rather than repeated here. Panel C reports ",
+  "the count of the fifteen cuisines whose net slope is reliably signed at the 95 percent level, ",
+  "the range of the proportional changes, and their interquartile spread in percentage points; a ",
+  "narrow spread indicates an effect that is uniform across traditions.*\n"
 )
 
 writeLines(table3_md, here("docs", "manuscript", "reorg", "table3_consensus.md"))
-cat(sprintf("  table3_consensus.md: %d cuisines, %d global predictors, %d slope terms\n",
-            nrow(panel_a), nrow(panel_b), nrow(panel_c)))
+cat(sprintf("  table3_consensus.md: %d global predictors, %d slope terms\n",
+            nrow(panel_b), nrow(panel_c)))
 
 # Remove legacy tables if present
 list.files(here("cache"), pattern = "^table_cuisine_hierarchy\\.|^table_parameter_stability\\.", full.names = TRUE) |>

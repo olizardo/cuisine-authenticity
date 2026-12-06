@@ -1,0 +1,3 @@
+model_label,boundary,median,mean,q025,q975,p_gt_0,p_lt_0,n_draws,model_file,threshold,contrast
+Omnibus relaxed (random intercepts),NA,-0.01447409416666666,-0.013932770642329999,-0.1317339937083333,0.11250054379166667,0.40225,0.59775,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),NA,-0.016087798333333334,-0.01754714212367625,-0.15994440375,0.12085666258333337,0.41075,0.58925,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast

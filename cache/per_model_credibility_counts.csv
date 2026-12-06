@@ -1,0 +1,24 @@
+label,n_specs,n_pos,n_neg,n_span,pct_meet
+Adult Highbrow Arts Attendance,6,6,0,0,100
+Dispositions: Exotic / Authentic,6,0,6,0,100
+Ethnoracial: Mixed White,18,0,18,0,100
+Fine Dining Frequency,6,6,0,0,100
+Gender: Woman,18,0,18,0,100
+Social Conservatism,18,18,0,0,100
+Educational Attainment,18,12,0,6,67
+Friendship Network Diversity,6,4,0,2,67
+Age,18,0,11,7,61
+Childhood Arts Socialization,18,0,8,10,44
+Dispositions: Familiar Comfort,6,0,0,6,0
+Dispositions: Light / Fresh,6,0,0,6,0
+Dispositions: Rich / Hearty,6,0,0,6,0
+Economic Conservatism,18,0,0,18,0
+Ethnoracial: Asian,18,0,0,18,0
+Ethnoracial: Black,18,0,0,18,0
+Ethnoracial: Hispanic / Latino,18,0,0,18,0
+Ethnoracial: Mixed Other,18,0,0,18,0
+Fast Food Frequency,6,0,0,6,0
+Gender: Nonbinary / Other,18,0,0,18,0
+Global Identity Influence,6,0,0,6,0
+Household Income,18,0,0,18,0
+Parental Education,18,0,0,18,0

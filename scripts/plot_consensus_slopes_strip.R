@@ -10,7 +10,7 @@
 #'   Net slope = population-level coefficient + cuisine deviation (the brms random-slope
 #'   caveat: raw deviations would give spurious nulls). Sign convention: in the disc
 #'   submodel, negative = LESS consensus (dispersion).
-#'   Output: Plots/consensus_slopes_strip.png (+ .pdf).
+#'   Output: Plots/consensus_slopes_strip.png.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -183,8 +183,6 @@ p <- (
 
 ggsave(file.path(plot_dir, "consensus_slopes_strip.png"), p,
        width = 9.0, height = 5.2, dpi = 300, bg = "white")
-ggsave(file.path(plot_dir, "consensus_slopes_strip.pdf"), p,
-       width = 9.0, height = 5.2, device = cairo_pdf, bg = "white")
 
-cat("Wrote Plots/consensus_slopes_strip.png and .pdf\n")
+cat("Wrote Plots/consensus_slopes_strip.png\n")
 print(summ, n = Inf)

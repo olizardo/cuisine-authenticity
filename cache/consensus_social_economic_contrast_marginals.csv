@@ -1,0 +1,5 @@
+model_file,model_label,re,term,term_label,median,q025,q975,p_gt_0,p_lt_0,n_draws
+hier_4_var.rds,Agreement model (random intercepts),ri,social_c,Social conservatism,-0.3089502,-0.3608719645,-0.25559656575,0,1,4000
+hier_4_var.rds,Agreement model (random intercepts),ri,economic_c,Economic conservatism,0.15497596000000002,0.10294320124999999,0.20539828699999998,1,0,4000
+hier_5_var_rs.rds,Agreement model (random slopes),rs,social_c,Social conservatism,-0.30144555500000003,-0.37458548725,-0.22782635974999998,0,1,4000
+hier_5_var_rs.rds,Agreement model (random slopes),rs,economic_c,Economic conservatism,0.15702239,0.10232794375,0.21370131425000002,1,0,4000

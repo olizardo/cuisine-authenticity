@@ -1,0 +1,3 @@
+model_file,model_label,re,median,q025,q975,p_gt_0,p_lt_0,n_draws,b_social,b_economic,p_social_gt_0,p_economic_gt_0,reliable
+hier_4_var.rds,Agreement model (random intercepts),ri,-0.4646121,-0.56022965675,-0.3647694655,0,1,4000,-0.3089502,0.15497596000000002,0,1,TRUE
+hier_5_var_rs.rds,Agreement model (random slopes),rs,-0.458769685,-0.5745780025,-0.34226821399999996,0,1,4000,-0.30144555500000003,0.15702239,0,1,TRUE

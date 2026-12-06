@@ -1,0 +1,5 @@
+model_label,boundary,median,mean,q025,q975,p_gt_0,p_lt_0,n_draws,model_file,threshold,contrast
+Omnibus relaxed (random intercepts),NA,0.15069108833333333,0.15117976960845791,-0.02535716741666667,0.33377623358333336,0.95275,0.04725,4000,hier_meta_relaxed_ri.rds,relaxed,social_economic_contrast
+Omnibus relaxed (random slopes),NA,0.14995214166666668,0.1502103533284125,-0.05048342541666666,0.34697730212500005,0.9355,0.0645,4000,hier_meta_relaxed_rs.rds,relaxed,social_economic_contrast
+Strict proportional odds,NA,0.15897885565000003,0.15699763640390127,-0.023180001275,0.3317468952,0.95625,0.04375,4000,hier_base_strict_ri.rds,strict,social_economic_contrast
+Strict proportional odds (slopes),NA,0.16504258859999998,0.16488748308265055,-0.026880450674999994,0.3577631440000001,0.958,0.042,4000,hier_base_strict_rs.rds,strict,social_economic_contrast

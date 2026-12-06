@@ -1,0 +1,13 @@
+model_label,boundary,median,mean,q025,q975,p_gt_0,p_lt_0,n_draws,model_file,threshold,contrast
+Omnibus relaxed (random intercepts),1,-0.006666200000000001,-0.0057975566913975,-0.1819037875,0.17574303250000006,0.4695,0.5305,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random intercepts),2,0.3670813,0.368058512573075,0.19221385,0.5496628149999999,1,0,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random intercepts),3,-0.031119365,-0.030946752073125,-0.20967977,0.14409247,0.36275,0.63725,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random intercepts),4,0.276257,0.275564192075,0.09720054999999998,0.4656271675,0.9995,5e-4,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random intercepts),5,-0.36217049999999995,-0.36349915260953247,-0.56814875,-0.17239471449999996,0,1,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random intercepts),6,-0.32758750000000003,-0.326975867128,-0.532047875,-0.11209991499999997,7.5e-4,0.99925,4000,hier_meta_relaxed_ri.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),1,-0.0168513,-0.0168640267822475,-0.20409011749999997,0.1706676200000002,0.4345,0.5655,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),2,0.35648650000000004,0.356414160840275,0.15390767500000002,0.555522883,0.99975,2.5e-4,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),3,-0.039913415,-0.039851657848885,-0.22785601499999997,0.14805900000000002,0.351,0.649,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),4,0.271934,0.2730654850625,0.079036175,0.47239802000000003,0.99675,0.00325,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),5,-0.35825185000000004,-0.3575881786807,-0.5603220999999999,-0.14881366249999997,5e-4,0.9995,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast
+Omnibus relaxed (random slopes),6,-0.3188335,-0.320458635333,-0.5462675250000001,-0.0960728075,0.002,0.998,4000,hier_meta_relaxed_rs.rds,relaxed,arts_finedining_contrast

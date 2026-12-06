@@ -35,7 +35,7 @@ PREDICTOR_LABELS <- c(
   "taste_familiar_c"      = "Dispositions: Familiar Comfort",
   "taste_light_c"         = "Dispositions: Light / Fresh",
   "taste_rich_c"          = "Dispositions: Rich / Hearty",
-  "cosmo_global_c"        = "Global Citizen Identity",
+  "cosmo_global_c"        = "Global Identity Influence",
   "network_diversity_c"   = "Friendship Network Diversity",
   "income_c"              = "Household Income",
   "age_c"                 = "Age",
@@ -316,11 +316,12 @@ generate_stability_plot <- function(full_draws_df, stability_summary) {
     ) +
     scale_fill_manual(
       values = color_map,
-      name = "Consensus Credibility (≥ 95% Mass):"
+      name = "Consensus Credibility (≥ 95% Mass)"
     ) +
     scale_color_manual(
       values = color_map,
-      name = "Consensus Credibility (≥ 95% Mass):"
+      name = "Consensus Credibility (≥ 95% Mass)",
+      guide = "none"
     ) +
     scale_x_continuous(
       breaks = seq(-0.5, 0.4, by = 0.1),
@@ -350,7 +351,7 @@ generate_stability_plot <- function(full_draws_df, stability_summary) {
       panel.grid.minor = element_blank(),
       panel.grid.major.y = element_line(color = "gray90", linewidth = 0.5)
     ) +
-    guides(fill = guide_legend(nrow = 1), color = guide_legend(nrow = 1))
+    guides(fill = guide_legend(nrow = 1, title.position = "top"))
   
   plot_path <- here("Plots/fixed_effects_stability_forest.png")
   dir.create(dirname(plot_path), recursive = TRUE, showWarnings = FALSE)

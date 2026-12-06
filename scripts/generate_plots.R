@@ -361,10 +361,13 @@ cat("4. Generating Cuisine Random Slopes Consensus Plots (Ideology & Cultural Ca
 source(here("scripts", "extract_random_slopes_stability.R"))
 
 # -------------------------------------------------------------
-# 6. Midpoint Contrast Effects: Multi-Model Consensus Half-Eyes
+# 6. Midpoint Contrast Effects -- REMOVED 2026-12-04
 # -------------------------------------------------------------
-cat("5. Generating Midpoint Contrast Consensus Plots with Half-Eyes...\n")
-source(here("scripts", "generate_novel_midpoint_contrasts.R"))
+# generate_novel_midpoint_contrasts.R was archived: the object it plotted was a raw adjacent-category
+# logit labelled as a contrast against the midpoint, so its figures and every percentage read off
+# them were uninterpretable. See AGENTS.md section 28. R4 now uses
+# scripts/make_r4_region_relative.R.
+cat("5. Midpoint contrast plots skipped (archived; see AGENTS.md section 28).\n")
 
 cat("========================================================================\n")
 cat("All figures generated successfully across all 18 models!\n")

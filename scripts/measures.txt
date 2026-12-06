@@ -1,0 +1,20 @@
+# Measure lemmas for the cuisine-authenticity study, from docs/codebook.qmd.
+# One per line; style_grammar.R matches these against the subject lemma of a verb.
+# --measures is required by style_grammar.R; see its header for why.
+conservatism
+education
+income
+age
+gender
+race
+art
+attendance
+food
+dining
+practice
+disposition
+taste
+diversity
+network
+identity
+cosmopolitanism

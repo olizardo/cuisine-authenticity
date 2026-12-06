@@ -1,0 +1,3 @@
+contrast,specification,n_estimates,min_median,max_median,n_reliably_positive,n_reliably_negative,min_p_gt_0
+social_economic_contrast,relaxed omnibus (6 boundaries x 2 RE specifications),12,-0.271829,0.8145585,4,2,0.01725
+social_economic_contrast,strict proportional odds (single coefficient),2,0.15897885565000003,0.16504258859999998,2,0,0.95625
